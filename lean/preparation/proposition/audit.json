@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty multiset at total zero and the single part one at total one each give a singleton partition type.",
+      "clause": "fixed-total-partitions",
+      "conclusion": "The maps act on the full collection of positive-part multisets with the indicated sum.",
+      "definitions": "Section 2.1 uses a multiset of subsystem sizes whose sum is n. Positive parts and the sum condition are built into Nat.Partition n.",
+      "dependencies": "Both maps reuse Mathlib Nat.Partition, whose parts field is a multiset that preserves repetitions.",
+      "hypotheses": "A part is the size of a nonempty block. A fixed total is enforced by the index of both partition arguments.",
+      "nonvacuity": "At total two, the parts {2} and {1, 1} give distinct partitions, so injectivity on a fixed total has substantive content.",
+      "quantifiers": "For each natural total n, both universal claims use all partitions of that same n.",
+      "scope_and_credit": "The objects are the integer partitions described by Szalay and Tóth in Section 2.1, page 4, with different orders of the same parts identified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition has sum zero. The singleton part one gives one for every real exponent.",
+      "clause": "power-sum-definition",
+      "conclusion": "The value is the unnormalized real sum of x raised to q, with no partition length or normalization factor.",
+      "definitions": "Equation (59a) sums the q-th real power of each part. Lean casts the natural part to a real before raising it to the real exponent q.",
+      "dependencies": "Mathlib supplies natural-to-real coercion, real exponentiation and the sum of a mapped multiset.",
+      "hypotheses": "All parts are strictly positive, so the source formula defines the summands for arbitrary real q, including negative exponents.",
+      "nonvacuity": "For n = 2 and q = 1/2, the domain includes the distinct partitions {2} and {1, 1}.",
+      "quantifiers": "At fixed n and real q, the expression sums over every occurrence of a part of the input partition.",
+      "scope_and_credit": "The formula is the power sum in Section 4.2, page 15, Eq. (59a), due to Szalay and Tóth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition has value zero. The singleton partition of one has value d.",
+      "clause": "entanglement-dimension-definition",
+      "conclusion": "The result is the sum of d raised to each part size, with each occurrence mapped before summation.",
+      "definitions": "Equation (67a) uses the base d raised to the part size. Lean gives the base type ℝ and the exponent type ℕ.",
+      "dependencies": "Mathlib supplies natural powers of a real number and a sum over the mapped multiset.",
+      "hypotheses": "The definition is a real-valued sum. The dimension injectivity branch restricts the base to d at least two and outside the natural numbers.",
+      "nonvacuity": "Real parameters such as d = 5/2 give defined values on every partition in the intended range.",
+      "quantifiers": "At fixed n and fixed real base d, the sum ranges over all occurrences of natural parts in the input.",
+      "scope_and_credit": "This is Szalay and Tóth’s Eq. (67a), page 19. The real-parameter reading follows their nonnatural d discussion in Section 4.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponents q = 0 and q = 1 are excluded along with the other natural exponents. The extra totals zero and one have unique partitions.",
+      "clause": "power-sum-injectivity",
+      "conclusion": "The branch states the positive universal injectivity expectation for the power sum at every admitted exponent.",
+      "definitions": "Function.Injective means that equality of the two values of the power sum forces equality of the underlying partitions.",
+      "dependencies": "The branch uses the previously defined powerSum and Mathlib Function.Injective on Nat.Partition n.",
+      "hypotheses": "The premise requires every natural k, cast to ℝ, to be unequal to q. Formula (59a) supplies the real exponent domain, including negative q.",
+      "nonvacuity": "The real value q = 1/2 is admitted, and a fixed total such as 12 has multiple distinct partitions.",
+      "quantifiers": "The first disjunct universally quantifies n over ℕ and q over ℝ. Its map compares two partitions with the same fixed n.",
+      "scope_and_credit": "Szalay and Tóth state this expectation in Section 4.7, page 20, right column. It is the first branch of the archive registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint 2 is excluded by the natural-number premise. Totals zero and one are singleton domains on which injectivity holds.",
+      "clause": "entanglement-dimension-injectivity",
+      "conclusion": "The branch states universal injectivity of the dimension sum for every permitted real base on the partitions of any fixed total.",
+      "definitions": "Function.Injective applied to entanglementDimension says that equality of dimension sums forces equality of partitions in Nat.Partition n.",
+      "dependencies": "The result uses the multiset sum in entanglementDimension, the natural-to-real coercion and Mathlib Function.Injective.",
+      "hypotheses": "The curried implications express both 2 ≤ d and inequality to every embedded natural k. Equation (67a) provides the base lower bound.",
+      "nonvacuity": "The real base d = 5/2 satisfies both restrictions. For n = 26 there are distinct partitions to compare.",
+      "quantifiers": "The second branch ranges over every natural total n and every real base d, with the same d for both compared partitions.",
+      "scope_and_credit": "Szalay and Tóth state this expectation in Section 4.7, page 20, after their integer-base examples. Equation (67a) defines the generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This checks both n = 0 and n = 1 and records that the natural-number convention includes zero.",
+      "clause": "boundary-totals",
+      "conclusion": "Any map on either singleton is injective, so adjoining these two totals preserves both universal claims.",
+      "definitions": "Positive parts and a fixed sum force the empty partition at zero and the partition {1} at one.",
+      "dependencies": "The argument uses the positivity and total-sum conditions of Nat.Partition and the definition of injectivity.",
+      "hypotheses": "The parameter premises continue to apply at the added totals. Each domain then has exactly one partition.",
+      "nonvacuity": "The boundary cases leave substantive comparisons at n ≥ 2 in both branches, with admitted bases and exponents.",
+      "quantifiers": "Both Lean disjuncts quantify n over all natural numbers. The article’s physical quantifier starts at two.",
+      "scope_and_credit": "Section 2.1, page 4, gives the physical setup. The frozen manuscript explicitly explains the extension to both lower totals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including the singleton totals zero and one in each operand is equivalent to using totals at least two, as the manuscript explains.",
+      "clause": "registered-disjunction",
+      "conclusion": "Lean encodes the affirmative answer to whether at least one universal assertion holds. Its negation requires both branches to fail.",
+      "definitions": "The disjuncts use the Eq. (59a) power sum and the Eq. (67a) entanglement dimension on fixed-total integer partitions.",
+      "dependencies": "Lean Or connects the two injectivity assertions. The later disproof is a separate declaration over the same proposition.",
+      "hypotheses": "Both exclude natural parameter values, and the dimension branch additionally keeps its lower bound of two.",
+      "nonvacuity": "Each operand quantifies over admitted parameters and nontrivial domains. One collision in each operand suffices to refute the disjunction.",
+      "quantifiers": "The disjunction has two complete universal statements as its operands, with a separate total and parameter binder in each operand.",
+      "scope_and_credit": "The authors give two distinct expectations in Section 4.7. TrureTuring issue 21841 registers the disjunction and the cited result gives its disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3e39996562499e99d745f2e75e992c084cce9b0302371d8bc67ec3e55f42178",
+  "repository": "lean4human/L4H-20261210-003952-9A11-SzalayTothEntanglementDepthGeneratorInjectivity",
+  "reviewer_operation": "site-review-HscjbobM9YX-1N87mJOzC6K0bYbXM0bHy7vvjeOPAiI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed-total partition domain, multiplicities, both sums, parameter ranges, two universal injectivity conclusions, and the registered disjunction are all represented. Section 2.1 and equations (59a) and (67a) fix the domains and functions. Section 4.7 separately poses the two expectations. The frozen manuscript follows TrureTuring issue 21841 in asking whether either complete assertion holds. The added totals zero and one have singleton domains. Both decoded localizations carry the same hypotheses and direction. The cited refutation concerns the negation of this same target.",
+  "source_digest": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f",
+  "target_id": "proposition"
+}
