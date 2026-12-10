@@ -24,6 +24,30 @@
           "value": "若生成函数具有单射性，只需一个生成函数值就能区分总和固定的所有整数分拆。这些分拆标记了不同的多体可分模式。"
         }
       },
+      "review": {
+        "boundary_cases": "Section 2.1 starts the physical setting at n = 2. Totals zero and one give singleton partition domains. The natural exclusion covers q = 0, q = 1 and d = 2.",
+        "correspondence": {
+          "conclusion": "The frozen affirmative question asks whether at least one complete universal injectivity assertion holds. Lean takes their disjunction.",
+          "correspondence": "Each branch has the same partition type, mapped sum and real parameter restrictions as the frozen manuscript. A pointwise inequality over natural casts expresses the exclusion of natural values.",
+          "definitions": "Section 2.1 fixes the total and uses a multiset of block sizes. Equations (59a) and (67a) count each part with multiplicity. Lean uses the same mapped multiset sums.",
+          "hypotheses": "Fix n for each map and quantify universally over permitted parameters. Equation (59a) takes a real exponent. The nonnatural real base extension of (67a) keeps d at least two. Each premise excludes embedded naturals.",
+          "reviewer": "site-review-HscjbobM9YX-1N87mJOzC6K0bYbXM0bHy7vvjeOPAiI",
+          "scope": "The article states the two expectations separately. TrureTuring issue 21841 and the frozen manuscript register their disjunction for these two functions on fixed-total integer partitions.",
+          "source_statement": "Section 4.7, page 20, right column, states separate injectivity expectations for the power sum and the entanglement dimension at parameters outside the natural numbers."
+        },
+        "dependencies": "The target imports Mathlib and uses Nat.Partition, multiset mapping and summation, real and natural powers, Function.Injective and Or. The known disproof is a fixed TrureTuring citation.",
+        "domains": "Nat.Partition n has positive natural parts summing to n. The power sum takes a real exponent and the dimension sum takes a real base with natural exponents.",
+        "evidence": {
+          "audit_sha256": "a189dcadfcc2d35fc4a2fb64fc332cbf9d543a20e4a9c4d1e7c60b906075cfdb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3e39996562499e99d745f2e75e992c084cce9b0302371d8bc67ec3e55f42178"
+        },
+        "nonvacuity": "Both real-parameter conditions admit values and both maps have nontrivial fixed-total partition domains. The recorded witnesses use q = 1/2 at total 12 and d = 5/2 at total 26.",
+        "preparer": "site-publication-0a29cbe03b68a9d627b49036fcf4b0d9cb1adc06",
+        "reviewer": "site-review-HscjbobM9YX-1N87mJOzC6K0bYbXM0bHy7vvjeOPAiI",
+        "source_sha256": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f",
+        "target_digest": "e4dfbbd09968d4a8367c18470354b53abe918656dd40b7e70b1fa8be58e974a1"
+      },
       "source": {
         "authors": [
           "Szilárd Szalay",
@@ -35,7 +59,7 @@
         "revision": "0a29cbe03b68a9d627b49036fcf4b0d9cb1adc06",
         "sha256": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e4dfbbd09968d4a8367c18470354b53abe918656dd40b7e70b1fa8be58e974a1"
     }
   }

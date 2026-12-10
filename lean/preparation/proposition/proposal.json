@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the multisets of positive integers whose sum is $n$",
+      "id": "fixed-total-partitions",
+      "lean_fragment": "(q : ℝ) (ξ : Nat.Partition n) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_q(\\xi)=\\sum_{x\\in\\xi}x^q",
+      "id": "power-sum-definition",
+      "lean_fragment": "noncomputable def SzalayTothPartitionGenerators.powerSum {n : ℕ}\n    (q : ℝ) (ξ : Nat.Partition n) : ℝ :=\n  (ξ.parts.map (fun x : ℕ => (x : ℝ) ^ q)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Dim}_d(\\xi)=\\sum_{x\\in\\xi}d^x.",
+      "id": "entanglement-dimension-definition",
+      "lean_fragment": "noncomputable def SzalayTothPartitionGenerators.entanglementDimension {n : ℕ}\n    (d : ℝ) (ξ : Nat.Partition n) : ℝ :=\n  (ξ.parts.map (fun x : ℕ => d ^ x)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every $n\\in\\mathbb{N}$ and every real $q\\notin\\mathbb{N}$, $s_q$ is injective on $\\mathcal P(n)$.",
+      "id": "power-sum-injectivity",
+      "lean_fragment": "  (∀ (n : ℕ) (q : ℝ), (∀ k : ℕ, (k : ℝ) ≠ q) →\n    Function.Injective (SzalayTothPartitionGenerators.powerSum (n := n) q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $n\\in\\mathbb{N}$ and every real $d\\ge 2$ with $d\\notin\\mathbb{N}$, $\\operatorname{Dim}_d$ is injective on $\\mathcal P(n)$.",
+      "id": "entanglement-dimension-injectivity",
+      "lean_fragment": "  (∀ (n : ℕ) (d : ℝ), ((2 : ℕ) : ℝ) ≤ d → (∀ k : ℕ, (k : ℝ) ≠ d) →\n    Function.Injective (SzalayTothPartitionGenerators.entanglementDimension (n := n) d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. Each map compares partitions of the same total at a fixed parameter. The paper’s physical setup takes $n\\ge 2$. At $n=0$ and $n=1$ there is only one integer partition, so the injectivity assertions also cover those totals. In the second assertion, $d$ is a real parameter of the formula.",
+      "id": "boundary-totals",
+      "lean_fragment": "  (∀ (n : ℕ) (q : ℝ), (∀ k : ℕ, (k : ℝ) ≠ q) →\n    Function.Injective (SzalayTothPartitionGenerators.powerSum (n := n) q)) ∨\n  (∀ (n : ℕ) (d : ℝ), ((2 : ℕ) : ℝ) ≤ d → (∀ k : ℕ, (k : ℝ) ≠ d) →\n    Function.Injective (SzalayTothPartitionGenerators.entanglementDimension (n := n) d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does at least one of the following assertions hold?",
+      "id": "registered-disjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ (n : ℕ) (q : ℝ), (∀ k : ℕ, (k : ℝ) ≠ q) →\n    Function.Injective (SzalayTothPartitionGenerators.powerSum (n := n) q)) ∨\n  (∀ (n : ℕ) (d : ℝ), ((2 : ℕ) : ℝ) ≤ d → (∀ k : ℕ, (k : ℝ) ≠ d) →\n    Function.Injective (SzalayTothPartitionGenerators.entanglementDimension (n := n) d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a29cbe03b68a9d627b49036fcf4b0d9cb1adc06",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the two real-valued multiset sums and packages their universal injectivity assertions as the disjunction registered in TrureTuring issue 21841. The accompanying cited declaration supplies the disproof.",
+      "credit": "Szilárd Szalay and Géza Tóth stated the two expectations separately in Section 4.7 of arXiv:2408.15350v3. TrureTuring registered the disjunction and refuted both branches in the cited fixed revision.",
+      "motivation": "An injective generator would give a distinct numerical value to every partition of a fixed total, allowing the values to order the associated multipartite separability labels.",
+      "statement": "For $n\\in\\mathbb{N}$, write $\\mathcal P(n)$ for the integer partitions of $n$, that is, the multisets of positive integers whose sum is $n$. Define\n$$\ns_q(\\xi)=\\sum_{x\\in\\xi}x^q,\\qquad\n\\operatorname{Dim}_d(\\xi)=\\sum_{x\\in\\xi}d^x.\n$$\nEach part contributes with its multiplicity.\n\nSzalay and Tóth stated two injectivity expectations. Does at least one of the following assertions hold?\n\n1. For every $n\\in\\mathbb{N}$ and every real $q\\notin\\mathbb{N}$, $s_q$ is injective on $\\mathcal P(n)$.\n2. For every $n\\in\\mathbb{N}$ and every real $d\\ge 2$ with $d\\notin\\mathbb{N}$, $\\operatorname{Dim}_d$ is injective on $\\mathcal P(n)$.",
+      "title": "Szalay–Tóth’s injectivity questions for power sums and entanglement dimension"
+    },
+    "zh": {
+      "contribution": "形式化目标定义两个取实值的多重集和，并依照 TrureTuring 第 21841 号议题把两条全称单射性断言组成析取。所引固定声明给出否证。",
+      "credit": "Szilárd Szalay 与 Géza Tóth 在 arXiv:2408.15350v3 第 4.7 节分别提出两条预期。TrureTuring 登记其析取，并在所引固定提交中否证两支。",
+      "motivation": "生成函数若具有单射性，其数值就能区分总和固定的全部整数分拆，并为这些分拆标记的多体可分模式提供顺序。",
+      "statement": "对 $n\\in\\mathbb{N}$，记 $\\mathcal P(n)$ 为 $n$ 的整数分拆集合，即由总和为 $n$ 的正整数构成的多重集所组成的集合。定义\n$$\ns_q(\\xi)=\\sum_{x\\in\\xi}x^q,\\qquad\n\\operatorname{Dim}_d(\\xi)=\\sum_{x\\in\\xi}d^x.\n$$\n求和时每个部分按其重数计入。\n\nSzalay 与 Tóth 提出了两个单射性预期。以下两条断言中，是否至少有一条成立？\n\n1. 对每个 $n\\in\\mathbb{N}$ 和每个实数 $q\\notin\\mathbb{N}$，$s_q$ 在 $\\mathcal P(n)$ 上为单射。\n2. 对每个 $n\\in\\mathbb{N}$ 和每个满足 $d\\ge 2$ 且 $d\\notin\\mathbb{N}$ 的实数 $d$，$\\operatorname{Dim}_d$ 在 $\\mathcal P(n)$ 上为单射。",
+      "title": "Szalay–Tóth 关于分拆幂和与纠缠维数的单射性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003952-9A11-SzalayTothEntanglementDepthGeneratorInjectivity",
+  "review_scope": {
+    "boundary_cases": "Section 2.1 starts the physical setting at n = 2. Totals zero and one give singleton partition domains. The natural exclusion covers q = 0, q = 1 and d = 2.",
+    "correspondence": {
+      "conclusion": "The frozen affirmative question asks whether at least one complete universal injectivity assertion holds. Lean takes their disjunction.",
+      "correspondence": "Each branch has the same partition type, mapped sum and real parameter restrictions as the frozen manuscript. A pointwise inequality over natural casts expresses the exclusion of natural values.",
+      "definitions": "Section 2.1 fixes the total and uses a multiset of block sizes. Equations (59a) and (67a) count each part with multiplicity. Lean uses the same mapped multiset sums.",
+      "hypotheses": "Fix n for each map and quantify universally over permitted parameters. Equation (59a) takes a real exponent. The nonnatural real base extension of (67a) keeps d at least two. Each premise excludes embedded naturals.",
+      "reviewer": "site-review-HscjbobM9YX-1N87mJOzC6K0bYbXM0bHy7vvjeOPAiI",
+      "scope": "The article states the two expectations separately. TrureTuring issue 21841 and the frozen manuscript register their disjunction for these two functions on fixed-total integer partitions.",
+      "source_statement": "Section 4.7, page 20, right column, states separate injectivity expectations for the power sum and the entanglement dimension at parameters outside the natural numbers."
+    },
+    "dependencies": "The target imports Mathlib and uses Nat.Partition, multiset mapping and summation, real and natural powers, Function.Injective and Or. The known disproof is a fixed TrureTuring citation.",
+    "domains": "Nat.Partition n has positive natural parts summing to n. The power sum takes a real exponent and the dimension sum takes a real base with natural exponents.",
+    "nonvacuity": "Both real-parameter conditions admit values and both maps have nontrivial fixed-total partition domains. The recorded witnesses use q = 1/2 at total 12 and d = 5/2 at total 26.",
+    "preparer": "site-publication-0a29cbe03b68a9d627b49036fcf4b0d9cb1adc06",
+    "reviewer": "site-review-HscjbobM9YX-1N87mJOzC6K0bYbXM0bHy7vvjeOPAiI",
+    "source_sha256": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f",
+    "target_digest": "e4dfbbd09968d4a8367c18470354b53abe918656dd40b7e70b1fa8be58e974a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Szilárd Szalay",
+      "Géza Tóth"
+    ],
+    "locator": "§4.7, printed and PDF p. 20, right column, the two paragraphs following the discussion of injective generators.",
+    "path": "README.md",
+    "prior_credit": "Szilárd Szalay and Géza Tóth stated the two expectations in §4.7. TrureTuring refutes both at the cited fixed revision, with a power-sum collision at $n=12$, $q=1/2$ and an entanglement-dimension collision at $n=26$, $d=5/2$.",
+    "revision": "0a29cbe03b68a9d627b49036fcf4b0d9cb1adc06",
+    "sha256": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f"
+  },
+  "source_digest": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f",
+  "sources": {
+    "README.md": {
+      "sha256": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def SzalayTothPartitionGenerators.powerSum {n : ℕ}\n    (q : ℝ) (ξ : Nat.Partition n) : ℝ :=\n  (ξ.parts.map (fun x : ℕ => (x : ℝ) ^ q)).sum\n\nnoncomputable def SzalayTothPartitionGenerators.entanglementDimension {n : ℕ}\n    (d : ℝ) (ξ : Nat.Partition n) : ℝ :=\n  (ξ.parts.map (fun x : ℕ => d ^ x)).sum\n\ndef wishpool_target_prop : Prop :=\n  (∀ (n : ℕ) (q : ℝ), (∀ k : ℕ, (k : ℝ) ≠ q) →\n    Function.Injective (SzalayTothPartitionGenerators.powerSum (n := n) q)) ∨\n  (∀ (n : ℕ) (d : ℝ), ((2 : ℕ) : ℝ) ≤ d → (∀ k : ℕ, (k : ℝ) ≠ d) →\n    Function.Injective (SzalayTothPartitionGenerators.entanglementDimension (n := n) d))\n",
+    "state": "preparing",
+    "target_digest": "e4dfbbd09968d4a8367c18470354b53abe918656dd40b7e70b1fa8be58e974a1"
+  },
+  "target_id": "proposition"
+}
