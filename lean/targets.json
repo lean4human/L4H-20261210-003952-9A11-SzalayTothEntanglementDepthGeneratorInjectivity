@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003952-9A11-SzalayTothEntanglementDepthGeneratorInjectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\in\\mathbb{N}$, write $\\mathcal P(n)$ for the integer partitions of $n$, that is, the multisets of positive integers whose sum is $n$. Define\n$$\ns_q(\\xi)=\\sum_{x\\in\\xi}x^q,\\qquad\n\\operatorname{Dim}_d(\\xi)=\\sum_{x\\in\\xi}d^x.\n$$\nEach part contributes with its multiplicity.\n\nSzalay and Tóth stated two injectivity expectations. Does at least one of the following assertions hold?\n\n1. For every $n\\in\\mathbb{N}$ and every real $q\\notin\\mathbb{N}$, $s_q$ is injective on $\\mathcal P(n)$.\n2. For every $n\\in\\mathbb{N}$ and every real $d\\ge 2$ with $d\\notin\\mathbb{N}$, $\\operatorname{Dim}_d$ is injective on $\\mathcal P(n)$.",
+          "title": "Szalay–Tóth’s injectivity questions for power sums and entanglement dimension",
+          "value": "Injectivity would allow a single generator value to distinguish all integer partitions of a fixed total, which label different multipartite separability patterns."
+        },
+        "zh": {
+          "statement": "对 $n\\in\\mathbb{N}$，记 $\\mathcal P(n)$ 为 $n$ 的整数分拆集合，即由总和为 $n$ 的正整数构成的多重集所组成的集合。定义\n$$\ns_q(\\xi)=\\sum_{x\\in\\xi}x^q,\\qquad\n\\operatorname{Dim}_d(\\xi)=\\sum_{x\\in\\xi}d^x.\n$$\n求和时每个部分按其重数计入。\n\nSzalay 与 Tóth 提出了两个单射性预期。以下两条断言中，是否至少有一条成立？\n\n1. 对每个 $n\\in\\mathbb{N}$ 和每个实数 $q\\notin\\mathbb{N}$，$s_q$ 在 $\\mathcal P(n)$ 上为单射。\n2. 对每个 $n\\in\\mathbb{N}$ 和每个满足 $d\\ge 2$ 且 $d\\notin\\mathbb{N}$ 的实数 $d$，$\\operatorname{Dim}_d$ 在 $\\mathcal P(n)$ 上为单射。",
+          "title": "Szalay–Tóth 关于分拆幂和与纠缠维数的单射性问题",
+          "value": "若生成函数具有单射性，只需一个生成函数值就能区分总和固定的所有整数分拆。这些分拆标记了不同的多体可分模式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Szilárd Szalay",
+          "Géza Tóth"
+        ],
+        "locator": "§4.7, printed and PDF p. 20, right column, the two paragraphs following the discussion of injective generators.",
+        "path": "README.md",
+        "prior_credit": "Szilárd Szalay and Géza Tóth stated the two expectations in §4.7. TrureTuring refutes both at the cited fixed revision, with a power-sum collision at $n=12$, $q=1/2$ and an entanglement-dimension collision at $n=26$, $d=5/2$.",
+        "revision": "0a29cbe03b68a9d627b49036fcf4b0d9cb1adc06",
+        "sha256": "78a8c6b671ef8aba617d20415758820409810c4b6193a8fa39939b5b9d390c8f"
+      },
+      "state": "preparing",
+      "target_digest": "e4dfbbd09968d4a8367c18470354b53abe918656dd40b7e70b1fa8be58e974a1"
+    }
+  }
 }
